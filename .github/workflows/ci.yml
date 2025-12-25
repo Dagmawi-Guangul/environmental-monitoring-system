@@ -64,7 +64,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: success()
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
           files: backend/target/site/jacoco/jacoco.xml
           flags: backend
