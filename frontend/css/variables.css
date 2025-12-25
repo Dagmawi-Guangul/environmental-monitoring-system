@@ -1,0 +1,150 @@
+/* ======================================
+   CSS Variables / Design Tokens
+   ====================================== */
+
+:root {
+    /* Color Palette - Light Theme */
+    --color-primary: #3498db;
+    --color-primary-dark: #2980b9;
+    --color-primary-light: #5dade2;
+
+    --color-secondary: #2ecc71;
+    --color-secondary-dark: #27ae60;
+    --color-secondary-light: #58d68d;
+
+    --color-danger: #e74c3c;
+    --color-danger-dark: #c0392b;
+    --color-danger-light: #ec7063;
+
+    --color-warning: #f39c12;
+    --color-warning-dark: #d68910;
+    --color-warning-light: #f5b041;
+
+    --color-info: #3498db;
+    --color-success: #2ecc71;
+
+    /* Neutral Colors */
+    --color-bg-primary: #ffffff;
+    --color-bg-secondary: #f5f7fa;
+    --color-bg-tertiary: #ecf0f1;
+
+    --color-text-primary: #2c3e50;
+    --color-text-secondary: #7f8c8d;
+    --color-text-tertiary: #95a5a6;
+
+    --color-border: #dfe6e9;
+    --color-border-light: #ecf0f1;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.18);
+
+    /* Typography */
+    --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    --font-family-mono: 'Monaco', 'Courier New', monospace;
+
+    --font-size-xs: 0.75rem;    /* 12px */
+    --font-size-sm: 0.875rem;   /* 14px */
+    --font-size-base: 1rem;     /* 16px */
+    --font-size-lg: 1.125rem;   /* 18px */
+    --font-size-xl: 1.25rem;    /* 20px */
+    --font-size-2xl: 1.5rem;    /* 24px */
+    --font-size-3xl: 2rem;      /* 32px */
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;   /* 4px */
+    --spacing-sm: 0.5rem;    /* 8px */
+    --spacing-md: 1rem;      /* 16px */
+    --spacing-lg: 1.5rem;    /* 24px */
+    --spacing-xl: 2rem;      /* 32px */
+    --spacing-2xl: 3rem;     /* 48px */
+    --spacing-3xl: 4rem;     /* 64px */
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 150ms ease-in-out;
+    --transition-normal: 250ms ease-in-out;
+    --transition-slow: 350ms ease-in-out;
+
+    /* Z-Index */
+    --z-index-dropdown: 1000;
+    --z-index-sticky: 1020;
+    --z-index-fixed: 1030;
+    --z-index-modal-backdrop: 1040;
+    --z-index-modal: 1050;
+    --z-index-popover: 1060;
+    --z-index-tooltip: 1070;
+
+    /* Layout */
+    --header-height: 70px;
+    --sidebar-width: 260px;
+    --container-max-width: 1400px;
+
+    /* Chart Colors */
+    --chart-color-1: #3498db;
+    --chart-color-2: #2ecc71;
+    --chart-color-3: #f39c12;
+    --chart-color-4: #e74c3c;
+    --chart-color-5: #9b59b6;
+    --chart-color-6: #1abc9c;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --color-bg-primary: #1a1a2e;
+    --color-bg-secondary: #16213e;
+    --color-bg-tertiary: #0f3460;
+
+    --color-text-primary: #eaeaea;
+    --color-text-secondary: #b8b8b8;
+    --color-text-tertiary: #8e8e8e;
+
+    --color-border: #2d3748;
+    --color-border-light: #3a4556;
+
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+    --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* Sensor Status Colors */
+:root {
+    --status-active: #2ecc71;
+    --status-inactive: #95a5a6;
+    --status-maintenance: #f39c12;
+    --status-failed: #e74c3c;
+}
+
+/* Alert Severity Colors */
+:root {
+    --severity-low: #3498db;
+    --severity-medium: #f39c12;
+    --severity-high: #e67e22;
+    --severity-critical: #e74c3c;
+}
+
+/* Data Quality Colors */
+:root {
+    --quality-excellent: #2ecc71;
+    --quality-good: #27ae60;
+    --quality-fair: #f39c12;
+    --quality-poor: #e74c3c;
+}

@@ -1,0 +1,26 @@
+{
+  "airQuality": {
+    "name": "Air Quality Monitor",
+    "sensorType": "AIR_QUALITY",
+    "status": "ACTIVE",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "description": "Monitors PM2.5, PM10, and air quality index"
+  },
+  "weather": {
+    "name": "Weather Station",
+    "sensorType": "WEATHER",
+    "status": "ACTIVE",
+    "latitude": 40.7589,
+    "longitude": -73.9851,
+    "description": "Temperature, humidity, and pressure monitoring"
+  },
+  "water": {
+    "name": "Water Quality Sensor",
+    "sensorType": "WATER_QUALITY",
+    "status": "ACTIVE",
+    "latitude": 40.6892,
+    "longitude": -74.0445,
+    "description": "pH, dissolved oxygen, and turbidity monitoring"
+  }
+}

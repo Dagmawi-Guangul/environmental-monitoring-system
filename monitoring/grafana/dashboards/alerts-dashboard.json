@@ -1,0 +1,107 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]}}},
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "id": 1,
+      "options": {"colorMode": "background", "graphMode": "none", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"expr": "sum(ems_alerts_active{severity=\"CRITICAL\"})", "refId": "A"}],
+      "title": "Critical Alerts",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "orange", "value": 1}]}}},
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "id": 2,
+      "options": {"colorMode": "background", "graphMode": "none", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"expr": "sum(ems_alerts_active{severity=\"HIGH\"})", "refId": "A"}],
+      "title": "High Alerts",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds"}, "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 1}]}}},
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+      "id": 3,
+      "options": {"colorMode": "background", "graphMode": "none", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"expr": "sum(ems_alerts_active{severity=\"MEDIUM\"})", "refId": "A"}],
+      "title": "Medium Alerts",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+      "id": 4,
+      "options": {"colorMode": "value", "graphMode": "area", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"expr": "sum(ems_alerts_active{severity=\"LOW\"})", "refId": "A"}],
+      "title": "Low Alerts",
+      "type": "stat"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"custom": {"drawStyle": "line", "fillOpacity": 30, "lineWidth": 2, "stacking": {"mode": "normal"}}}},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "id": 5,
+      "options": {"legend": {"displayMode": "table", "placement": "right"}},
+      "targets": [
+        {"expr": "sum(ems_alerts_active{severity=\"CRITICAL\"})", "legendFormat": "Critical", "refId": "A"},
+        {"expr": "sum(ems_alerts_active{severity=\"HIGH\"})", "legendFormat": "High", "refId": "B"},
+        {"expr": "sum(ems_alerts_active{severity=\"MEDIUM\"})", "legendFormat": "Medium", "refId": "C"},
+        {"expr": "sum(ems_alerts_active{severity=\"LOW\"})", "legendFormat": "Low", "refId": "D"}
+      ],
+      "title": "Active Alerts by Severity",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"custom": {"drawStyle": "bars", "fillOpacity": 80, "lineWidth": 1}}},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "id": 6,
+      "options": {"legend": {"displayMode": "table", "placement": "right"}},
+      "targets": [
+        {"expr": "sum(increase(ems_alerts_triggered_total[1h]))", "legendFormat": "Triggered", "refId": "A"},
+        {"expr": "sum(increase(ems_alerts_acknowledged_total[1h]))", "legendFormat": "Acknowledged", "refId": "B"},
+        {"expr": "sum(increase(ems_alerts_resolved_total[1h]))", "legendFormat": "Resolved", "refId": "C"}
+      ],
+      "title": "Alert Activity (Last Hour)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "fieldConfig": {"defaults": {"unit": "s"}},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+      "id": 7,
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}},
+      "targets": [
+        {"expr": "avg(ems_alert_resolution_time_seconds{quantile=\"0.5\"})", "legendFormat": "P50 Resolution Time", "refId": "A"},
+        {"expr": "avg(ems_alert_resolution_time_seconds{quantile=\"0.95\"})", "legendFormat": "P95 Resolution Time", "refId": "B"}
+      ],
+      "title": "Alert Resolution Time",
+      "type": "timeseries"
+    },
+    {
+      "datasource": "Prometheus",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+      "id": 8,
+      "options": {"displayMode": "lcd", "orientation": "horizontal", "reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [{"expr": "sum(ems_alerts_active) by (sensor_type)", "legendFormat": "{{sensor_type}}", "refId": "A"}],
+      "title": "Alerts by Sensor Type",
+      "type": "bargauge"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 38,
+  "tags": ["environmental", "alerts"],
+  "templating": {"list": []},
+  "time": {"from": "now-24h", "to": "now"},
+  "title": "Alerts Dashboard",
+  "uid": "alerts-dashboard",
+  "version": 1
+}
