@@ -1,0 +1,187 @@
+# Application Alerting Rules for Environmental Monitoring System
+
+groups:
+  - name: application
+    rules:
+      # Application Health
+      - alert: ApplicationDown
+        expr: up{job="env-monitoring-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application is down"
+          description: "The Environmental Monitoring backend has been down for more than 1 minute."
+
+      - alert: HighErrorRate
+        expr: rate(http_server_requests_seconds_count{status=~"5.."}[5m]) / rate(http_server_requests_seconds_count[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High HTTP error rate"
+          description: "More than 5% of HTTP requests are failing with 5xx errors."
+
+      - alert: SlowResponseTime
+        expr: histogram_quantile(0.95, rate(http_server_requests_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Slow response time"
+          description: "95th percentile response time is above 2 seconds."
+
+      # JVM Metrics
+      - alert: HighMemoryUsage
+        expr: jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"} > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High JVM heap memory usage"
+          description: "JVM heap memory usage is above 85%."
+
+      - alert: CriticalMemoryUsage
+        expr: jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"} > 0.95
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical JVM heap memory usage"
+          description: "JVM heap memory usage is above 95%. Application may crash."
+
+      - alert: HighGCTime
+        expr: rate(jvm_gc_pause_seconds_sum[5m]) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High GC pause time"
+          description: "GC pause time is consuming more than 50% of time."
+
+      # Database Connection Pool
+      - alert: DatabaseConnectionPoolExhausted
+        expr: hikaricp_connections_active / hikaricp_connections_max > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Database connection pool nearly exhausted"
+          description: "More than 90% of database connections are in use."
+
+      - alert: DatabaseConnectionPoolEmpty
+        expr: hikaricp_connections_idle == 0 and hikaricp_connections_pending > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No idle database connections"
+          description: "All database connections are in use and requests are waiting."
+
+      - alert: DatabaseConnectionTimeout
+        expr: rate(hikaricp_connections_timeout_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Database connection timeouts"
+          description: "Database connection acquisition is timing out."
+
+      # Thread Pool
+      - alert: HighThreadCount
+        expr: jvm_threads_live_threads > 500
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High thread count"
+          description: "JVM has more than 500 live threads."
+
+      # Disk Space
+      - alert: LowDiskSpace
+        expr: disk_free_bytes{path="/"} / disk_total_bytes{path="/"} < 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low disk space"
+          description: "Less than 10% disk space remaining."
+
+  - name: business
+    rules:
+      # Sensor Monitoring
+      - alert: NoSensorDataReceived
+        expr: increase(http_server_requests_seconds_count{uri=~"/api/v1/sensors/.*/data"}[15m]) == 0
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No sensor data received"
+          description: "No sensor data has been submitted in the last 15 minutes."
+
+      - alert: HighAlertCount
+        expr: increase(alerts_created_total[1h]) > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High number of alerts"
+          description: "More than 100 alerts have been created in the last hour."
+
+      - alert: ReportGenerationFailures
+        expr: rate(reports_failed_total[1h]) > 0.1
+        for: 30m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Report generation failures"
+          description: "Report generation is failing frequently."
+
+  - name: infrastructure
+    rules:
+      # PostgreSQL
+      - alert: PostgreSQLDown
+        expr: up{job="postgresql"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL is down"
+          description: "PostgreSQL database is not responding."
+
+      - alert: PostgreSQLHighConnections
+        expr: pg_stat_activity_count > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High PostgreSQL connections"
+          description: "PostgreSQL has more than 80 active connections."
+
+      - alert: PostgreSQLSlowQueries
+        expr: pg_stat_activity_max_tx_duration > 60
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Long running PostgreSQL queries"
+          description: "Queries running for more than 60 seconds detected."
+
+      # Redis
+      - alert: RedisDown
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis is down"
+          description: "Redis cache is not responding."
+
+      - alert: RedisHighMemory
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Redis memory usage"
+          description: "Redis memory usage is above 85%."

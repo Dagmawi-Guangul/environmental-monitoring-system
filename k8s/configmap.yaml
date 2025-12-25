@@ -1,0 +1,34 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ems-config
+  namespace: environmental-monitoring
+data:
+  # Database Configuration
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres-service:5432/environmental_monitoring"
+  SPRING_DATASOURCE_USERNAME: "ems_user"
+
+  # Redis Configuration
+  SPRING_REDIS_HOST: "redis-service"
+  SPRING_REDIS_PORT: "6379"
+
+  # Spring Profile
+  SPRING_PROFILES_ACTIVE: "docker"
+
+  # Application Settings
+  APP_REPORTS_PATH: "/app/reports"
+
+  # Server Settings
+  SERVER_PORT: "8080"
+
+  # Actuator
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,metrics,prometheus"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: environmental-monitoring
+data:
+  POSTGRES_DB: "environmental_monitoring"
+  POSTGRES_USER: "ems_user"

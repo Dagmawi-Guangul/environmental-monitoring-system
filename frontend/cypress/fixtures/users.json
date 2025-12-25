@@ -1,0 +1,21 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "admin123",
+    "role": "ADMIN"
+  },
+  "operator": {
+    "username": "operator",
+    "password": "operator123",
+    "role": "OPERATOR"
+  },
+  "viewer": {
+    "username": "viewer",
+    "password": "viewer123",
+    "role": "VIEWER"
+  },
+  "invalid": {
+    "username": "invalid",
+    "password": "wrongpassword"
+  }
+}

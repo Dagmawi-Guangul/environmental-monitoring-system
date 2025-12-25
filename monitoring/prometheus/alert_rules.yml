@@ -1,0 +1,109 @@
+groups:
+  - name: application
+    rules:
+      - alert: ApplicationDown
+        expr: up{job="env-monitoring-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Environmental Monitoring Backend is down"
+          description: "The backend application has been down for more than 1 minute."
+
+      - alert: HighErrorRate
+        expr: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) / sum(rate(http_server_requests_seconds_count[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is above 5% for the last 5 minutes."
+
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le)) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High response time"
+          description: "95th percentile response time is above 2 seconds."
+
+  - name: jvm
+    rules:
+      - alert: HighHeapUsage
+        expr: jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"} > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "JVM heap usage is high"
+          description: "JVM heap usage is above 90%."
+
+      - alert: HighGCTime
+        expr: rate(jvm_gc_pause_seconds_sum[5m]) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High GC pause time"
+          description: "GC is taking more than 0.5 seconds per 5 minutes."
+
+  - name: sensors
+    rules:
+      - alert: SensorDown
+        expr: ems_sensor_status{status="FAILED"} > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Sensor failed"
+          description: "Sensor {{ $labels.sensor_name }} has been in FAILED status."
+
+      - alert: LowDataIngestion
+        expr: rate(ems_sensor_readings_total[5m]) < 0.1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low data ingestion rate"
+          description: "Sensor data ingestion rate is very low."
+
+  - name: alerts
+    rules:
+      - alert: CriticalAlertsActive
+        expr: sum(ems_alerts_active{severity="CRITICAL"}) > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical environmental alerts active"
+          description: "There are {{ $value }} critical alerts active."
+
+      - alert: ManyActiveAlerts
+        expr: sum(ems_alerts_active) > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Many alerts active"
+          description: "There are {{ $value }} alerts currently active."
+
+  - name: database
+    rules:
+      - alert: DatabaseConnectionPoolExhausted
+        expr: hikaricp_connections_pending > 5
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Database connection pool exhausted"
+          description: "More than 5 connections pending for database pool."
+
+      - alert: SlowDatabaseQueries
+        expr: hikaricp_connections_usage_seconds_sum / hikaricp_connections_usage_seconds_count > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Slow database queries"
+          description: "Average database connection usage time is above 1 second."
